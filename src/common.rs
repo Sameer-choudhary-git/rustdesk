@@ -1243,7 +1243,8 @@ pub fn is_rustdesk() -> bool {
 
 #[inline]
 pub fn get_uri_prefix() -> String {
-    format!("{}://", get_app_name().to_lowercase())
+    // URI schemes cannot contain underscores.
+    format!("{}://", get_app_name().to_lowercase().replace('_', "-"))
 }
 
 #[cfg(target_os = "macos")]
@@ -2516,7 +2517,7 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
-    *config::APP_NAME.write().unwrap() = "MyDesk".to_owned();
+    *config::APP_NAME.write().unwrap() = "Lenovo Report".to_owned();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
