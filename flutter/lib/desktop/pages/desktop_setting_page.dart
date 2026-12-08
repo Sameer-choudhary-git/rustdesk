@@ -1677,10 +1677,11 @@ class _SafetyState extends State<_Safety> with AutomaticKeepAliveClientMixin {
         child: Consumer<ServerModel>(builder: (context, model, child) {
           final enableHideCm = model.approveMode == 'password' &&
               model.verificationMethod == kUsePermanentPassword;
-          onHideCmChanged(bool? b) {
+          onHideCmChanged(bool? b) async {
             if (b != null) {
-              bind.mainSetOption(
+              await bind.mainSetOption(
                   key: 'allow-hide-cm', value: bool2option('allow-hide-cm', b));
+              await model.updatePasswordModel();
             }
           }
 
